@@ -33,7 +33,12 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 后端服务已启动: http://localhost:${PORT}`);
-  console.log(`📡 API 端点: http://localhost:${PORT}/api`);
-});
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 后端服务已启动: http://localhost:${PORT}`);
+    console.log(`📡 API 端点: http://localhost:${PORT}/api`);
+  });
+}
+
+// 导出 app 实例供 Vercel Serverless Function 使用
+export default app;
