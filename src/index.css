@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gilded: #D4AF37;
+  --color-dark-gold: #B8860B;
+  --color-warm-gold: #F5DEB3;
+  --color-ink-black: #121212;
+  --color-deep-brown: #3D2B1F;
+  --color-bronze-dark: #3e2723;
+  --color-bronze-light: #8d6e63;
+  --color-dark-red: #8B0000;
+  --color-off-white: #F9F6F0;
+  --color-paper: #EFE9D9;
+  
+  --font-display: "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-clerical: "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-seal: "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-kai: "Noto Sans SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-off-white text-deep-brown font-sans antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .bg-gilded-gradient {
+    background: linear-gradient(135deg, #F9F6F0 0%, #EFE9D9 50%, #F9F6F0 100%);
+  }
+
+  .text-gilded-gradient {
+    background: linear-gradient(to bottom, #8B5A2B, #5C4033, #3D2B1F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gilded-border {
+    @apply border border-deep-brown/20 shadow-[0_0_15px_rgba(61,43,31,0.1)];
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@keyframes float-script {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-20vh) rotate(5deg); opacity: 0; }
+}
+
+.script-float {
+  animation: float-script 25s infinite linear;
+}
